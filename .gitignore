@@ -1,0 +1,55 @@
+# Built binaries
+# Root-anchored: Go binaries have no extension, so anchoring avoids
+# accidentally ignoring a same-named package directory.
+/codeintel
+/codeintel-mcp
+/dist/
+
+# cgo / cross-compilation output (task 2 builds for non-host targets)
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+
+# Go test, coverage, and profiling artifacts
+*.test
+*.prof
+coverage.out
+coverage.html
+
+# Go workspace files are machine-local
+go.work
+go.work.sum
+
+# CodeIntel's own index and runtime state.
+# The engine indexes this repository from task 11 onward (dogfooding), so its
+# bbolt index lands here and must never be committed — it is derived data,
+# rebuildable from source at any time.
+.codeintel/
+
+# Benchmark artifacts.
+# NOTE: bench/ results are deliberately NOT ignored. Task 27 requires a
+# committed, reproducible benchmark table. Only raw/local run output is ignored.
+bench/**/*.local.json
+bench/**/tmp/
+
+# Local agent settings (project-scoped .claude/ config stays tracked)
+.claude/settings.local.json
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Scratch space
+/scratch/
+/tmp/
